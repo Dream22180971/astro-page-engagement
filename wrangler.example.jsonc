@@ -1,0 +1,33 @@
+{
+  "name": "my-astro-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "page-engagement-db",
+      "database_id": "REPLACE_WITH_YOUR_DATABASE_ID"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "ENGAGEMENT_KV",
+      "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+    }
+  ],
+  "triggers": {
+    "crons": ["15 3 * * 1"]
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "[\"https://example.com\"]",
+    "BASELINE_VIEWS": "0",
+    "BASELINE_LIKES": "0",
+    "SERVICE_NAME": "page-engagement"
+  }
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>astro-page-engagement · demo</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --page-bg: #f8fafc;
+        --page-fg: #0f172a;
+        --page-muted: #475569;
+        --page-card: #ffffff;
+        --page-border: #e2e8f0;
+        --pe-fg: #334155;
+        --pe-border: #cbd5e1;
+        --pe-bg: #ffffff;
+        --pe-accent: #b45309;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --page-bg: #0b1120;
+          --page-fg: #e2e8f0;
+          --page-muted: #94a3b8;
+          --page-card: #111827;
+          --page-border: #1f2937;
+          --pe-fg: #cbd5e1;
+          --pe-border: #334155;
+          --pe-bg: #0f172a;
+          --pe-accent: #fbbf24;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 2.5rem 1rem;
+        background: var(--page-bg);
+        color: var(--page-fg);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.7;
+      }
+      main {
+        width: min(100%, 46rem);
+        margin: 0 auto;
+        padding: clamp(1.25rem, 4vw, 2.5rem);
+        border: 1px solid var(--page-border);
+        border-radius: 1.25rem;
+        background: var(--page-card);
+      }
+      .kicker { margin: 0 0 0.35rem; color: var(--page-muted); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+      h1 { margin: 0 0 0.75rem; font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.2; }
+      p { margin: 0 0 1rem; color: var(--page-muted); }
+      .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 1.25rem 0; }
+      pre { margin: 1.25rem 0; padding: 0.9rem 1rem; overflow-x: auto; border-radius: 0.75rem; background: #0f172a; color: #e2e8f0; font-size: 0.8rem; line-height: 1.6; }
+      code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+      nav a { color: #2563eb; font-weight: 600; }
+      @media (prefers-color-scheme: dark) { nav a { color: #93c5fd; } }
+    </style>
+    <script type="module" src="/client.js"></script>
+  </head>
+  <body>
+    <main>
+      <p class="kicker">astro-page-engagement</p>
+      <h1>无 Cookie 的页面阅读量与点赞</h1>
+      <p>这个页面由零依赖的 Node 演示服务器提供，同一套 <code>worker/index.js</code> 也可以部署到 Cloudflare Pages 或 Workers，数据保存在 D1。</p>
+      <div class="row">
+        <page-engagement slug="demo/home" locale="zh"></page-engagement>
+      </div>
+      <pre><code>&lt;script type="module" src="/client.js"&gt;&lt;/script&gt;
+&lt;page-engagement slug="demo/home" locale="zh"&gt;&lt;/page-engagement&gt;</code></pre>
+      <p>刷新页面，阅读量会继续加 1；点赞再次刷新仍保持，点「取消点赞」可恢复。清除浏览器站点数据会重置本机访客标识与点赞状态。</p>
+      <nav><a href="/guide.html">打开英文示例页 →</a></nav>
+    </main>
+  </body>
+</html>

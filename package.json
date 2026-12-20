@@ -1,0 +1,46 @@
+{
+  "name": "astro-page-engagement",
+  "version": "0.1.0",
+  "description": "Cookieless page views and likes for Astro and static sites on Cloudflare Pages, Workers and D1.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Hongen Qiao (Sean)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dream22180971/astro-page-engagement.git"
+  },
+  "homepage": "https://github.com/Dream22180971/astro-page-engagement#readme",
+  "bugs": {
+    "url": "https://github.com/Dream22180971/astro-page-engagement/issues"
+  },
+  "keywords": [
+    "astro",
+    "cloudflare-pages",
+    "cloudflare-workers",
+    "cloudflare-d1",
+    "page-views",
+    "likes",
+    "web-components",
+    "cookieless"
+  ],
+  "exports": {
+    ".": "./worker/index.js",
+    "./client": "./src/client.js",
+    "./schema.sql": "./worker/schema.sql",
+    "./astro": "./astro/Engagement.astro"
+  },
+  "files": [
+    "worker",
+    "src",
+    "astro",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node demo/server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

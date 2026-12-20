@@ -1,0 +1,21 @@
+---
+interface Props {
+  slug?: string;
+  endpoint?: string;
+  locale?: 'zh' | 'en';
+  storageKey?: string;
+}
+
+const { slug, endpoint = '/api/page-stats', locale, storageKey } = Astro.props;
+---
+
+<page-engagement
+  slug={slug}
+  endpoint={endpoint}
+  locale={locale}
+  storage-key={storageKey}
+></page-engagement>
+
+<script>
+  import 'astro-page-engagement/client';
+</script>
